@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PuzzleForge – Addictive 2048 Puzzle Game.</title>
+    <meta
+      name="description"
+      content="2048 is a fun and addictive puzzle game where players slide numbered tiles to combine them and reach the 2048 tile."
+    />
+    <meta
+      property="og:title"
+      content="PuzzleForge – Addictive 2048 Puzzle Game."
+    />
+    <meta
+      property="og:description"
+      content="2048 is a fun and addictive puzzle game where players slide numbered tiles to combine them and reach the 2048 tile."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- Bebas Neue + Inter -->
+    <link rel="stylesheet" href="main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <nav>
+      <!-- Nav Links -->
+      <a href="index.html">Home</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </nav>
+    <div class="container">
+      <div class="content-wrapper">
+        <div class="app-showcase">
+          <div class="carousel">
+            <img src="assets/2048-1.png" alt="" class="carousel-img" />
+            <img src="assets/2048-2.png" alt="" class="carousel-img" />
+            <img src="assets/2048-3.png" alt="" class="carousel-img" />
+            <img src="assets/2048-4.png" alt="" class="carousel-img" />
+            <img src="assets/2048-5.png" alt="" class="carousel-img" />
+          </div>
+          <div class="carousel-label">
+            <span id="current-animal"></span>
+          </div>
+        </div>
+        <div class="content">
+          <h1>PuzzleForge</h1>
+          <p class="subtitle">
+            2048 is a fun and addictive puzzle game where players slide numbered
+            tiles to combine them and reach the 2048 tile. Simple to play, yet
+            challenging to master — it's a great way to sharpen your logic and
+            reflexes. 2048 is a classic number puzzle game that blends
+            simplicity with strategic depth. Played on a 4x4 grid, the goal is
+            to combine tiles with the same number by sliding them in one of
+            four.
+          </p>
+
+          <div class="download-buttons">
+            <a
+              href="https://play.google.com/store/apps"
+              class="download-btn app-store"
+              aria-label="Download on App Store"
+            >
+              <svg viewBox="0 0 512 512" fill="currentColor">
+                <path
+                  d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"
+                />
+              </svg>
+              <span>Google Play Store</span>
+            </a>
+          </div>
+
+          <p class="footer-note">
+            Created with ❤️ by
+            <a href="https://starlit-pony-c028e3.netlify.app/">CaldwellreecE</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Carousel auto-rotation
+      let currentSlide = 0;
+      const slides = document.querySelectorAll(".carousel-img");
+      const totalSlides = slides.length;
+      const animalLabel = document.getElementById("current-animal");
+
+      function showSlide(index) {
+        slides.forEach((slide, i) => {
+          slide.classList.remove("active");
+          if (i === index) {
+            slide.classList.add("active");
+            // Update label text
+            animalLabel.textContent = slide.getAttribute("data-name");
+          }
+        });
+      }
+
+      function nextSlide() {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        showSlide(currentSlide);
+      }
+
+      // Auto-rotate every 2 seconds
+      setInterval(nextSlide, 2000);
+    </script>
+  </body>
+</html>
